@@ -1,0 +1,25 @@
+# Generated archives, embedded runtime and Python caches
+/dist/
+/build/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Local profiles and diagnostics
+*.log
+*.log.old
+*.tmp
+*.pending
+widget.json
+settings.json
+history.json
+endpoint.json
+.env
+.env.*
+
+# Desktop metadata
+Thumbs.db
+desktop.ini
+.DS_Store

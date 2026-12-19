@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桌面整理 · Desktop Tidy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2325d0e6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 22h12l4 5h12v19H18z' fill='none' stroke='white' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M18 32h28' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2.3 7.7M4 4v6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19 13.5a7.6 7.6 0 0 0 0-3l2-1.4-2-3.4-2.3 1a7.5 7.5 0 0 0-2.6-1.5L13.8 2h-4l-.3 3.2a7.5 7.5 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.4a7.6 7.6 0 0 0 0 3l-2 1.4 2 3.4 2.3-1a7.5 7.5 0 0 0 2.6 1.5l.3 3.2h4l.3-3.2a7.5 7.5 0 0 0 2.6-1.5l2.3 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h7A1.5 1.5 0 0 1 19 10v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 18z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.7 7 9 4-1.3 7-4.6 7-9V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18.5 3v3M20 4.5h-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h7A1.5 1.5 0 0 1 19 10v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 18z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 11.5h16" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15 1.2 1.2L19 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="brand-text">
+        <h1>桌面整理</h1>
+        <p>Desktop Tidy<span class="dot">·</span>整理中心</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="path-chip" id="desktopPath" title="点击在资源管理器中打开桌面">
+        <svg class="icon"><use href="#i-folder"/></svg><span id="desktopPathText">正在读取…</span>
+      </button>
+      <button class="btn ghost" id="undoBtn" disabled title="撤销上一次整理">
+        <svg class="icon"><use href="#i-undo"/></svg><span>撤销</span>
+      </button>
+      <button class="btn icon" id="refreshBtn" title="重新扫描桌面" aria-label="刷新">
+        <svg class="icon"><use href="#i-refresh"/></svg>
+      </button>
+      <button class="btn icon" id="settingsBtn" title="设置" aria-label="设置">
+        <svg class="icon"><use href="#i-gear"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="overview">
+    <div class="stat"><span class="stat-label">桌面文件</span><b id="statFiles">—</b></div>
+    <div class="stat"><span class="stat-label">文件夹</span><b id="statFolders">—</b></div>
+    <div class="stat"><span class="stat-label">文件大小</span><b id="statSize">—</b></div>
+    <button class="stat wide" type="button" id="openTarget" title="打开整理目标"><span class="stat-label">整理目标 <svg class="icon"><use href="#i-external"/></svg></span><b id="statTarget" class="mono">—</b></button>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="files" role="tab" aria-selected="true"><svg class="icon"><use href="#i-spark"/></svg>文件整理</button>
+    <button class="tab" data-tab="folders" role="tab" aria-selected="false"><svg class="icon"><use href="#i-folder"/></svg>文件夹转移</button>
+    <button class="tab" data-tab="duplicates" role="tab" aria-selected="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1"/></svg>重复文件</button>
+    <button class="tab" data-tab="history" role="tab" aria-selected="false"><svg class="icon"><use href="#i-undo"/></svg>整理记录</button>
+    <div class="tab-glow" id="tabGlow"></div>
+  </nav>
+
+  <main>
+    <section class="tab-panel active" id="tab-files">
+      <div class="layout">
+        <aside class="panel categories-panel">
+          <div class="panel-head">
+            <div><h2 id="catTitle">按类型分类</h2><p id="catHint">点击卡片选择，取消勾选即可跳过</p></div>
+            <div class="mini-actions"><button id="selectAll" class="link">全选</button><span>/</span><button id="selectNone" class="link">清空</button></div>
+          </div>
+          <div class="scheme-switch" id="schemeSwitch" role="group" aria-label="分类方式">
+            <button type="button" class="scheme-btn active" data-scheme="detail" aria-pressed="true">按格式</button>
+            <button type="button" class="scheme-btn" data-scheme="type" aria-pressed="false">按大类</button>
+            <button type="button" class="scheme-btn" data-scheme="semantic" aria-pressed="false"><svg class="icon"><use href="#i-spark"/></svg>按语义</button>
+            <span class="scheme-slider" id="schemeSlider" aria-hidden="true"></span>
+          </div>
+          <div id="categoryGrid" class="category-grid"></div>
+        </aside>
+
+        <section class="panel preview-panel">
+          <div class="panel-head">
+            <div><h2>整理预览</h2><p id="previewHint">勾选左侧分类，预览将被移动的文件</p></div>
+            <span class="badge" id="previewBadge">0 个文件</span>
+          </div>
+          <div class="filters">
+            <input type="search" id="searchFiles" placeholder="在已选分类中搜索名称、格式…  Ctrl + F" aria-label="搜索已选分类">
+            <select id="fileOrder" aria-label="文件排序">
+              <option value="group">按分类</option><option value="name">文件名</option>
+              <option value="mtime">最新修改</option><option value="size">大文件优先</option>
+            </select>
+            <select id="opMode" aria-label="整理操作">
+              <option value="move">移动</option><option value="copy">复制留底</option>
+            </select>
+          </div>
+          <div class="batch">
+            <label><input type="checkbox" id="matchAll"> 全选匹配项</label>
+            <button id="onlyPage" class="link" type="button">只选本页</button>
+            <span id="pageCount" aria-live="polite"></span>
+            <button type="button" id="prevPage" class="page-arrow" aria-label="上一页">‹</button>
+            <button type="button" id="nextPage" class="page-arrow" aria-label="下一页">›</button>
+          </div>
+          <div id="fileList" class="file-list"></div>
+          <div class="actionbar">
+            <button class="target-box" id="targetBtn" title="更改整理目标">
+              <span class="target-icon"><svg class="icon"><use href="#i-folder"/></svg></span>
+              <span class="target-text"><small>整理到</small><b id="targetPath" class="mono">…</b></span>
+              <svg class="icon chev"><use href="#i-chevron"/></svg>
+            </button>
+            <div class="action-right">
+              <span class="action-summary" id="actionSummary">未选择分类</span>
+              <button class="btn primary" id="organizeBtn" disabled><svg class="icon"><use href="#i-spark"/></svg>整理桌面</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-folders">
+      <div class="layout folders-layout">
+        <aside class="panel folders-panel">
+          <div class="panel-head">
+            <div><h2>桌面文件夹</h2><p>勾选后整体转移到别处，图标会一起离开桌面</p></div>
+            <span class="badge" id="folderBadge">0 个</span>
+          </div>
+          <div id="folderList" class="folder-list"></div>
+        </aside>
+
+        <section class="panel destination-panel">
+          <div class="dest-head">
+            <span class="dest-orb"><svg class="icon"><use href="#i-folder"/></svg></span>
+            <div><h2>转移目的地</h2><p>文件夹会保持完整，跨磁盘也可以</p></div>
+          </div>
+          <button class="dest-picker" id="destPicker">
+            <div><small>目标位置</small><b id="destPath" class="mono">尚未选择</b></div>
+            <span class="btn small">选择文件夹</span>
+          </button>
+          <div class="recent-wrap">
+            <span class="recent-label">最近使用</span>
+            <div id="recentDests" class="recent-list"><span class="muted">暂无记录</span></div>
+          </div>
+          <div class="dest-summary" id="destSummary">还没有勾选文件夹</div>
+          <button class="btn primary wide" id="moveFoldersBtn" disabled><svg class="icon"><use href="#i-folder"/></svg>转移所选文件夹</button>
+          <div class="tips"><svg class="icon"><use href="#i-shield"/></svg><span>只移动桌面第一层文件夹；每次操作都可在顶部撤销。</span></div>
+        </section>
+      </div>
+    </section>
+    <section class="tab-panel" id="tab-duplicates">
+      <div class="panel duplicate-panel">
+        <div class="panel-head">
+          <div><h2>查找重复文件</h2><p>在本机比对桌面第一层文件，跳过空文件、快捷方式、链接和仅在线项目。</p></div>
+          <button class="btn primary" id="dupScan">开始查重</button>
+        </div>
+        <div class="batch">
+          <span id="dupStatus" role="status">按内容分组，文件名可以不同。</span>
+          <button class="link" id="dupPrev" hidden>上一页</button>
+          <button class="link" id="dupNext" hidden>下一页</button>
+        </div>
+        <div id="dupList"></div>
+        <div class="actionbar">
+          <span class="muted">每组至少保留一个。选中的文件移入目标下的「重复文件」文件夹，可撤销。</span>
+          <div class="action-right">
+            <span id="dupCount" class="action-summary">已选 0 项</span>
+            <button class="btn primary" id="dupMove" disabled>收纳所选</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-history">
+      <div class="panel log-panel">
+        <div class="panel-head"><div><h2>整理记录</h2><p>保留最近 50 批。撤销遇到同名项目时会跳过，处理冲突后可以重试。</p></div></div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span><svg class="icon"><use href="#i-shield"/></svg>本地处理 · 执行前请核对目标位置</span>
+    <span class="muted">Desktop Tidy v2.0.0</span>
+  </footer>
+</div>
+
+<div id="boot" class="boot"><div class="spinner"></div><p>正在扫描桌面…</p></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close="confirmModal"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="modal-icon" id="confirmIcon"><svg class="icon"><use href="#i-spark"/></svg></div>
+    <h3 id="confirmTitle">确认操作</h3>
+    <div class="modal-body" id="confirmBody"></div>
+    <div id="taskBox" hidden>
+      <div class="task-line" role="status">
+        <b id="taskCount">正在核对所选项目…</b>
+        <span id="taskFile"></span>
+      </div>
+      <progress id="taskProgress" aria-label="已处理项目"></progress>
+      <small>停止后会先完成当前项。已完成的操作可在整理记录中查看。</small>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="stopTask" type="button" hidden>停止后续操作</button>
+      <button class="btn ghost" data-close="confirmModal">取消</button>
+      <button class="btn primary" id="confirmOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="settingsModal" hidden>
+  <div class="modal wide-modal" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close="settingsModal"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="modal-icon"><svg class="icon"><use href="#i-gear"/></svg></div>
+    <h3>设置</h3>
+    <div class="setting-row">
+      <div><b>整理目标文件夹</b><p>分类整理时，文件会移动到这里的子文件夹中。</p></div>
+      <button class="btn small" id="settingsTargetBtn">更改</button>
+    </div>
+    <div class="path-preview mono" id="settingsTargetPath">—</div>
+    <div class="setting-row">
+      <div><b>包含公共桌面</b><p>同时整理所有用户共享的桌面图标（可能需要管理员权限）。</p></div>
+      <label class="switch"><input type="checkbox" id="publicToggle"><span></span></label>
+    </div>
+    <div class="rule-editor">
+      <b>自定义格式分类</b>
+      <p>组件和整理中心同步生效。只调整分类，不会自动移动文件。</p>
+      <form id="ruleForm" class="filters">
+        <input id="ruleExt" required maxlength="100" aria-label="扩展名" placeholder="扩展名，如 bib, ris">
+        <select id="ruleCat" aria-label="目标分类"></select>
+        <button class="btn small" type="submit">保存规则</button>
+      </form>
+      <div id="ruleList"></div>
+    </div>
+    <div class="setting-row danger-row">
+      <div><b>退出程序</b><p>关闭本地服务。之后重新双击「启动桌面整理」即可再次启动。</p></div>
+      <button class="btn small danger" id="quitBtn"><svg class="icon"><use href="#i-power"/></svg>退出</button>
+    </div>
+    <div class="modal-actions"><button class="btn primary" data-close="settingsModal">完成</button></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="previewModal" hidden>
+  <div class="modal preview-modal" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close="previewModal"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div id="previewMedia" class="preview-media"></div>
+    <h3 id="previewName">文件</h3>
+    <div id="previewMeta" class="preview-meta"></div>
+    <div id="previewSemantic" class="semantic-card" hidden></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="previewReveal"><svg class="icon"><use href="#i-folder"/></svg>打开位置</button>
+      <button class="btn primary" id="previewOpen"><svg class="icon"><use href="#i-external"/></svg>打开文件</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="historyModal" hidden>
+  <div class="modal record-detail" role="dialog" aria-modal="true" aria-labelledby="recordTitle">
+    <button class="modal-x" data-close="historyModal" aria-label="关闭明细"><svg class="icon"><use href="#i-close"/></svg></button>
+    <h3 id="recordTitle">整理明细</h3>
+    <div class="filters">
+      <input type="search" id="recordSearch" placeholder="搜索原路径或目标路径" aria-label="在记录中搜索">
+      <button class="btn small" id="recordFolder">打开目标文件夹</button>
+    </div>
+    <div class="batch">
+      <span id="recordStatus" role="status"></span>
+      <button class="link" id="recordPrev" hidden>上一页</button>
+      <button class="link" id="recordNext" hidden>下一页</button>
+    </div>
+    <div id="recordList"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="resultModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close="resultModal"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="modal-icon" id="resultIcon"><svg class="icon"><use href="#i-check"/></svg></div>
+    <h3 id="resultTitle">完成</h3>
+    <div class="modal-body" id="resultBody"></div>
+    <div class="modal-actions"><button class="btn primary" data-close="resultModal">知道了</button></div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
